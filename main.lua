@@ -1,5 +1,11 @@
 local ss = require("Startscreen")
 local es = require("endscreen")
+-- The editor makes sfx/sound-effect.wav again from sfx/sound-effect.sfx whenever you save.
+local soundEffect = love.audio.newSource("sfx/sound-effect.wav", "static")
+
+-- Play a copy of the sound, so that it can overlap with itself:
+
+
 function love.load()
     titlefont = love.graphics.newFont(48)
     textfont = love.graphics.newFont(20)
@@ -67,6 +73,9 @@ function love.update(dt)
   local m = love.math.random(1,2)
   if c then
     score = score+1
+    soundEffect:clone():play()
+
+
   elseif ballstart.y>600 then
     lives = lives-1
   end
