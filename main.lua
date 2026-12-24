@@ -3,17 +3,24 @@ local es = require("endscreen")
 function love.load()
     titlefont = love.graphics.newFont(48)
     textfont = love.graphics.newFont(20)
-    lives = 3
     Start = "start"
+    resetGame()
+
+end
+
+function resetGame()
+    lives = 3
     initial={x=350,y=570,width=100,height=10,speed=400}
     ballstart = {x=love.math.random(10,790),y = 0, radius = 10, speed=350 }
     score = 0
     Timeleft = 10
     wait = 0.1
-end
 
+end
 function love.keypressed(key)
-  if key == "return" and Start == "start" then
+  print("you pressed: "..key)
+  if (key == "return" or key == "kpenter" )and Start ~= "Play" then
+    resetGame()
     Start = "Play"
   end
 end
@@ -36,13 +43,10 @@ function love.update(dt)
     initial.x = 700
   end
 
-  if ballstart.y>590 then
-    lives = lives-1
-  end
-
   Timeleft= Timeleft-dt
-  if Timeleft<=0 then
+  if Timeleft<=0 or lives==0 then
     Timeleft=0
+    Start= "over"
     return
   end
 
@@ -56,6 +60,8 @@ function love.update(dt)
 
   if c then
     score = score+1
+  elseif ballstart.y>600 then
+    lives = lives-1
   end
 
   if c or ballstart.y>600 then
@@ -77,8 +83,7 @@ function love.draw()
   love.graphics.print("Time: ".. math.ceil(Timeleft),10, 10)
   love.graphics.print("score " ..score,200,10)
 
-  if Timeleft == 0 or lives==0 then
-    Timeleft = 0
+  if Start=="over" then
     es.draw()
     return
   end
