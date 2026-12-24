@@ -3,6 +3,7 @@ local es = require("endscreen")
 function love.load()
     titlefont = love.graphics.newFont(48)
     textfont = love.graphics.newFont(20)
+    love.graphics.setColor (1,1,1)
     Start = "start"
     resetGame()
 
@@ -10,17 +11,22 @@ end
 
 function resetGame()
     lives = 3
+    f = true
     initial={x=350,y=570,width=100,height=10,speed=400}
-    ballstart = {x=love.math.random(10,790),y = 0, radius = 10, speed=350 }
+    ballstart = {x=love.math.random(10,790),y = 0, radius = 10, speed=350}
+    largeball = {x=love.math.random(10,790),y = 0, radius = 20, speed=400}
+    flag = true
     score = 0
     Timeleft = 10
     wait = 0.1
+    show = 1
 
 end
 function love.keypressed(key)
   print("you pressed: "..key)
   if (key == "return" or key == "kpenter" )and Start ~= "Play" then
     resetGame()
+    love.graphics.setColor (1,1,1)
     Start = "Play"
   end
 end
@@ -57,18 +63,40 @@ function love.update(dt)
   end
 
   local c = ballstart.y+ballstart.radius>=initial.y and ballstart.x> initial.x and ballstart.x<= initial.x+initial.width
-
+  local g = largeball.y+largeball.radius>=initial.y and largeball.x> initial.x and largeball.x<= initial.x+initial.width
+  local m = love.math.random(1,2)
   if c then
     score = score+1
   elseif ballstart.y>600 then
     lives = lives-1
   end
+  if g and show>=0 then
+    show = show - dt
+  end
+
+  if g then
+    f = false
+    largeball.x = largeball.x+5000
+    if m==1 then
+      ballstart.speed = ballstart.speed+100
+    else
+      score = score*2
+    end
+  end
+
+  if 5>=Timeleft and flag then
+    largeball.y = largeball.y+largeball.speed*dt
+  end
+  if 3>=Timeleft and flag then
+    flag = false
+  end
+
 
   if c or ballstart.y>600 then
     ballstart.y = 0
     ballstart.x = love.math.random(10,790)
-
   end
+
 end
 
 
@@ -77,11 +105,26 @@ function love.draw()
     ss.draw()
     return
   end
+  if not f and show>0 then
+    if m==1 then
+      love.graphics.print("Speed increased",300,30)
+    else
+      love.graphics.print("Score doubles",300,30)
+    end
+  end
+
   love.graphics.print("Lives: "..lives,720,10)
   love.graphics.rectangle ("fill",initial.x,initial.y,initial.width,initial.height)
   love.graphics.circle("fill",ballstart.x,ballstart.y,ballstart.radius,ballstart.speed)
   love.graphics.print("Time: ".. math.ceil(Timeleft),10, 10)
   love.graphics.print("score " ..score,200,10)
+
+  if 5>=Timeleft and flag then
+    love.graphics.setColor(0,1,0)
+    love.graphics.circle("fill",largeball.x,largeball.y,largeball.radius,largeball.speed)
+    love.graphics.setColor(1,1,1)
+  end
+
 
   if Start=="over" then
     es.draw()
