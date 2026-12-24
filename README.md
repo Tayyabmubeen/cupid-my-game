@@ -1,6 +1,6 @@
 # My Game
 
-[![My Game](https://cupid.hackclub.com/api/games/7fyd9mjt55/thumbnail.png?v=683acfc9773d)](https://cupid.hackclub.com/play/7fyd9mjt55)
+[![My Game](https://cupid.hackclub.com/api/games/7fyd9mjt55/thumbnail.png?v=fac9829fb860)](https://cupid.hackclub.com/play/7fyd9mjt55)
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/7fyd9mjt55)**
 

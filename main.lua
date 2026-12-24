@@ -73,8 +73,7 @@ function love.update(dt)
   end
 
   local c = ballstart.y+ballstart.radius>=initial.y and ballstart.x> initial.x and ballstart.x<= initial.x+initial.width
-  local g = largeball.y+largeball.radius>=initial.y and largeball.x> initial.x and largeball.x<= initial.x+initial.width
-  -- local m = love.math.random(1,2)
+  local g = largeball.y+largeball.radius==initial.y and (largeball.x<= initial.x+50 and largeball.x>=initial.x-50)
   if c then
     score = score+1
     soundEffect:clone():play()
@@ -88,6 +87,7 @@ function love.update(dt)
   if g then
     f = false
     largeball.x = largeball.x+5000
+    largeball.y = 5000
     if love.math.random(1,2)==1 then
       msg = "Speed Increase"
       ballstart.speed = ballstart.speed+100
@@ -96,10 +96,10 @@ function love.update(dt)
     end
   end
 
-  if 30>=Timeleft and flag then
+  if 55>=Timeleft and flag then
     largeball.y = largeball.y+largeball.speed*dt
   end
-  if 27>=Timeleft and flag then
+  if 53>=Timeleft and flag then
     flag = false
   end
 
@@ -117,7 +117,7 @@ function love.draw()
     ss.draw()
     return
   end
-  if not f and show>0 then
+  if g and show>0 then
     love.graphics.print(" "..msg,270,60)
   end
 
@@ -127,7 +127,7 @@ function love.draw()
   love.graphics.print("Time: ".. math.ceil(Timeleft),10, 10)
   love.graphics.print("score " ..score,200,10)
 
-  if 30>=Timeleft and flag then
+  if 55>=Timeleft and flag then
     love.graphics.setColor(0,1,0)
     love.graphics.circle("fill",largeball.x,largeball.y,largeball.radius,largeball.speed)
     love.graphics.setColor(1,1,1)
